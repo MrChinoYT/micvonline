@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador De CV fácil y sencillo | MiCVOnline</title>
+    
+    <link rel="icon" href="https://via.placeholder.com/32/2c3e50/ffffff?text=CV" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body oncontextmenu="return false;">
+
+    <header class="app-header">
+        <div class="site-identity">
+            <img src="https://via.placeholder.com/40/ffffff/2c3e50?text=CV" alt="Logo MiCVOnline" class="site-logo">
+            <span class="site-name">MiCVOnline</span>
+        </div>
+
+        <h1>Generador De CV fácil y sencillo</h1>
+        <p>La forma más <strong>rápida</strong> de crear un currículum profesional por solo $10 MXN.</p>
+    </header>
+
+    <div class="main-container">
+        <div class="editor-section">
+            <h3>1. Elige tu diseño favorito</h3>
+            <div class="layout-selector">
+                <button onclick="cambiarEstructura('clasico')" class="btn-layout">1. Estilo Clásico</button>
+                <button onclick="cambiarEstructura('top')" class="btn-layout">2. Estilo Moderno</button>
+                <button onclick="cambiarEstructura('elegante')" class="btn-layout">3. Estilo Elegante</button>
+                <button onclick="cambiarEstructura('impacto')" class="btn-layout">4. Estilo de Impacto</button>
+            </div>
+
+            <h3>2. Dale tu toque personal</h3>
+            <div class="grid-2">
+                <div><label>Color de fondo:</label><input type="color" id="colorPrincipal" value="#2c3e50" oninput="actualizarColores()"></div>
+                <div><label>Color de texto:</label><input type="color" id="colorSecundario" value="#2c3e50" oninput="actualizarColores()"></div>
+            </div>
+            <hr>
+
+            <h3>📸 3. Tu información</h3>
+            <input type="file" id="inputFoto" accept="image/*" onchange="cargarFoto()">
+            <input type="text" id="inputNombre" placeholder="Tu Nombre Completo" oninput="actualizarCV()">
+            <input type="text" id="inputTitulo" placeholder="Tu Profesión (Ej. Cajero, Chofer, Ing.)" oninput="actualizarCV()">
+            
+            <h3>📞 4. Cómo contactarte</h3>
+            <div class="grid-2">
+                <input type="text" id="inputTel" placeholder="WhatsApp / Teléfono" oninput="actualizarCV()">
+                <input type="text" id="inputEmail" placeholder="Correo Electrónico" oninput="actualizarCV()">
+            </div>
+            <input type="text" id="inputUbicacion" placeholder="Tu Ciudad (Ej. Monterrey, NL)" oninput="actualizarCV()">
+
+            <h3>💼 5. ¿Quién eres y qué sabes hacer?</h3>
+            <textarea id="inputPerfil" rows="3" placeholder="Cuéntanos un poco sobre ti..." oninput="actualizarCV()"></textarea>
+            <textarea id="inputExp" rows="5" placeholder="Tus empleos anteriores..." oninput="actualizarCV()"></textarea>
+
+            <h3>🎓 6. Estudios y más</h3>
+            <textarea id="inputEdu" rows="3" placeholder="¿Dónde estudiaste?" oninput="actualizarCV()"></textarea>
+            <textarea id="inputSkills" rows="3" placeholder="¿Qué habilidades tienes?" oninput="actualizarCV()"></textarea>
+
+            <button onclick="iniciarProcesoPago()" class="btn-download" id="btnPagar">💳 DESCARGAR MI CV POR $10</button>
+            <p id="mensajeEspera" style="color: #e74c3c; font-size: 0.8rem; text-align: center; display: none; margin-top:10px; font-weight: bold;">⛔ Tu CV ya está listo. Podrás descargar uno nuevo en 10 días.</p>
+        </div>
+
+        <div class="preview-section">
+            <div class="hoja-cv clasico" id="documentoCV">
+                <div id="watermark">VISTA PREVIA<br>LISTO PARA DESCARGAR</div>
+
+                <div class="cv-header">
+                    <div class="foto-wrapper">
+                        <img id="cvFotoVista" src="https://via.placeholder.com/150?text=TU+FOTO" alt="Foto">
+                    </div>
+                    <div class="header-text">
+                        <h1 id="cvNombre">TU NOMBRE</h1>
+                        <h2 id="cvTitulo">TU PROFESIÓN</h2>
+                    </div>
+                </div>
+
+                <div class="cv-aside">
+                    <div class="bloque-aside">
+                        <h4>CONTACTO</h4>
+                        <p id="cvTel">Teléfono</p>
+                        <p id="cvEmail">Email</p>
+                        <p id="cvUbicacion">Ubicación</p>
+                    </div>
+                    <br>
+                    <div class="bloque-aside">
+                        <h4>HABILIDADES</h4>
+                        <p id="cvSkills" style="white-space: pre-line;">- Habilidad 1&#10;- Habilidad 2</p>
+                    </div>
+                </div>
+
+                <div class="cv-body">
+                    <div class="section">
+                        <h3>SOBRE MÍ</h3>
+                        <div class="linea"></div>
+                        <p id="cvPerfil">Escribe aquí tu descripción personal...</p>
+                    </div>
+                    <div class="section">
+                        <h3>EXPERIENCIA LABORAL</h3>
+                        <div class="linea"></div>
+                        <p id="cvExp" style="white-space: pre-line;">- Puesto en Empresa A&#10;- Puesto en Empresa B</p>
+                    </div>
+                    <div class="section">
+                        <h3>ESTUDIOS</h3>
+                        <div class="linea"></div>
+                        <p id="cvEdu" style="white-space: pre-line;">- Tu título o certificado aquí...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>© 2026 <strong>MiCVOnline</strong>. Todos los derechos reservados.</p>
+        <p>
+            <a href="#" onclick="mostrarPrivacidad()">Privacidad Segura</a> | 
+            <a href="mailto:angelgonzalezbl171@gmail.com">¿Necesitas ayuda? Escríbenos</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
